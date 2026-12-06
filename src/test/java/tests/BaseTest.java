@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.Allure;
 import java.io.File;
 import org.junit.After;
 import org.junit.Before;
@@ -13,6 +14,11 @@ public class BaseTest {
     @Before
     public void setUp() {
         String browser = System.getProperty("browser", "chrome");
+        Allure.parameter("browser", browser);
+        Allure.getLifecycle().updateTestCase(result -> {
+            result.setName("[" + browser + "] " + result.getName());
+            result.setHistoryId(result.getHistoryId() + "-" + browser);
+        });
         switch (browser) {
             case "chrome":
                 driver = new ChromeDriver();
