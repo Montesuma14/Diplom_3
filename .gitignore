@@ -1,4 +1,8 @@
 target/
+/allure-report/
+.idea/
+.allure/
+/drivers/yandexdriver.exe
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
